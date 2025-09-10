@@ -1,0 +1,18 @@
+UNF
+Nota penjualan = 
+NoNota + TglNota + Pembayaran + KodeCust + AlamatCust + NoPenjualan + @KodePembayaran {KodeBarang + NamaBarang + Qty + Satuan + Harga + Jumlah + Total + Bayar + Sisa + Kembali} KodePenjual + Bagian + KodeKaryawan + NamaKaryawan + AlamatKaryawan + NamaCust + NamaPT
+1NF
+Nota penjualan = NamaCust + AlamatCust + @KodeCust + NamaKaryawan + AlamatKaryawan + @KodeKaryawan + @KodeBarang + NamaBarang + Pembayaran + @KodePembayaran + Satuan + Harga + @NoNota + @KodeBarang + Qty + Jumlah + bagian + KodeBagian + Bayar + TglNota + NamaPT
+2NF
+Header nota = @NoNota + TglNota + Pembayaran + @KodePembayaran + @KodeCust + NamaCust + AlamatCust + Bagian + TglNota + NamaKaryawan + @KodeKaryawan
+Detail nota = @NoNota + @KodeBarang + Qty + Jumlah + Bayar
+MsBarang = @KodeBarang + NamaBarang + Harga + Qty + Satuan
+3NF
+Customer = @KodeCust + NamaCust + AlamatCust + NamaPT
+Pembayaran = @KodePembayaran + Pembayaran
+Barang = @KodeBarang + NamaBarang + Satuan + Harga + Qty
+Karyawan = @KodeKaryawan + NamaKaryawan + AlamatKaryawan
+Header penjualan = @NoNota + TglNota + JenisBayar + #KodeCust + #KodeKaryawan
+Detail penjualan = @NoNota + #KodeBarang + Qty + Jumlah + Bayar
+Bagian = @KodeBagian + Bagian
+
